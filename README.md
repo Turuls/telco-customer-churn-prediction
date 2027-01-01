@@ -1,7 +1,25 @@
-Bu proje, telekomünikasyon sektöründe sıkça karşılaşılan müşteri kaybı (churn) problemini veri bilimi teknikleri ile önceden tahmin etmek ve şirket karlılığını artıracak veri odaklı stratejiler geliştirmek amacıyla hazırlanmıştır. IBM'in Telco Customer Churn veri seti kullanılarak gerçekleştirilen çalışmada, müşterilerin kullanım alışkanlıkları, aldıkları hizmetler ve ödeme yöntemleri detaylıca analiz edilmiş; hangi profildeki müşterilerin platformu terk etmeye daha eğilimli olduğu istatistiksel olarak modellenmiştir. Projenin temel vizyonu, yalnızca yüksek doğrulukla çalışan bir makine öğrenmesi algoritması geliştirmek değil, elde edilen analitik bulguları doğrudan iş değerine, stratejik aksiyonlara ve somut finansal getiriye dönüştürebilecek uçtan uca bir sistem kurgulamaktır.
+# Telco Müşteri Kaybı (Churn) Tahmini
 
-Veri hazırlık ve keşifçi veri analizi (EDA) süreçlerinde, eksik veya formatı bozuk değerler veri kaybını önleyecek modern yöntemlerle temizlenmiş ve algoritmaların örüntüleri daha iyi yakalayabilmesi için yeni değişkenler (feature engineering) üretilmiştir. Müşterilerin platformda kalma sürelerine göre kıdem grupları oluşturulmuş, kullandıkları toplam servis sayıları ve güvenlik paketi sahiplikleri sayısal verilere dönüştürülmüştür. Yapılan derinlemesine analizler sonucunda, özellikle yüksek aylık faturaya sahip olan, fiber optik internet kullanan ve ödemelerini elektronik çek ile yapan müşterilerde terk etme oranının belirgin şekilde yüksek olduğu tespit edilmiştir. Bu bulgular, modelin öğreneceği matematiksel kuralların iş mantığıyla da tamamen örtüştüğünü kanıtlamıştır.
+IBM Telco Customer Churn veri seti (7.043 müşteri) ile müşteri kaybını tahmin eden ve riskli müşterileri segmentlere ayıran bir çalışma.
 
-Makine öğrenmesi aşamasında Logistic Regression, XGBoost ve LightGBM algoritmaları aynı eğitim seti üzerinde yarıştırılmış ve sınıf dengesizliğini göz önünde bulundurarak ROC-AUC metrikleri üzerinden değerlendirilmiştir. Veri ölçeklendirme işlemlerinin ardından Logistic Regression modeli, 0.8426 ROC-AUC skoru ile en yüksek tahminsel başarıyı sergilemiştir. Modelin özellik önem (feature importance) çıkarımları, müşteri kaybını tetikleyen en büyük faktörün fiber optik altyapısı ve uzun dönemli sözleşme eksikliği olduğunu matematiksel olarak da doğrulamıştır. Doğrusal modelin bu yüksek başarısı, verideki değişkenler ile müşteri kaybı arasındaki ilişkinin hem güçlü hem de izah edilebilir olduğunu göstermektedir.
+## Yöntem
+- Veri temizliği ve keşifsel analiz
+- Yeni değişkenler: kıdem grubu, toplam ek hizmet sayısı, güvenlik/destek sahipliği
+- %80/%20 stratified train-test ayrımı
+- Logistic Regression, XGBoost ve LightGBM karşılaştırması
 
-Projenin son ve en kritik aşamasında, salt algoritmik başarının ötesine geçilerek model çıktıları üzerinden bir risk skorlama ve finansal etki simülasyonu gerçekleştirilmiştir. Test verisindeki müşteriler 0-100 arası risk skorlarına göre segmentlere ayrılmış ve acil müdahale edilmesi gereken 117 kişilik yüksek riskli bir odak grup belirlenmiştir. Bu kitleye yönelik simüle edilen spesifik bir tutundurma kampanyasının, minimum bütçe kullanımıyla (700 dolar) şirketin yıllık 34 bin dolardan fazla cirosunu kurtarabileceği kanıtlanmıştır. Özetle bu çalışma, verinin toplanmasından modellemesine ve nihayetinde 33.824 dolarlık net bir yatırım getirisi (ROI) vizyonuna dönüşmesine kadar geçen veri bilimi yaşam döngüsünü profesyonel bir standartta ortaya koymaktadır.
+## Sonuçlar
+| Model | Test ROC-AUC |
+|---|---|
+| Logistic Regression | 0,8426 |
+| LightGBM | 0,8332 |
+| XGBoost | 0,8202 |
+
+Test setinde 117 yüksek riskli müşteri belirlendi. %30 elde tutma ve kişi başı 20 $ teklif varsayımıyla yaklaşık 34,5 bin $ yıllık ciro korunabilir (maliyet 2.340 $). Bu bir senaryodur, gerçekleşmiş sonuç değildir.
+
+## Çalıştırma
+```bash
+pip install -r requirements.txt
+jupyter notebook churn.ipynb
+```
+Veri `kagglehub` ile indirilir (`blastchar/telco-customer-churn`).
